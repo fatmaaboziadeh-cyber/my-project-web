@@ -1,0 +1,894 @@
+/* =========================================
+   1. متغيرات الألوان والهوية البصرية
+========================================= */
+
+:root {
+  --bg-body: #faf8f5;
+  --bg-card: #ffffff;
+  --bg-input: #f3f0ec;
+  --bg-input-form: #faf8f5;
+  --bg-badge: #fff0e4;
+
+  --text-primary: #302b27;
+  --text-secondary: #716960;
+  --text-muted: #928a82;
+  --text-label: #403831;
+
+  --border-color: #e8e1da;
+  --border-light: #eee9e4;
+
+  --accent-orange: #d95b16;
+  --accent-orange-hover: #b9470d;
+
+  --accent-green: #27823b;
+  --accent-green-hover: #1d642d;
+
+  --price-color: #39864a;
+  --badge-text: #c65317;
+
+  --theme-btn-color: #d95b16;
+  --theme-btn-hover-bg: #d95b16;
+
+  --shadow-card: 0 4px 16px rgba(65, 45, 28, 0.06);
+  --shadow-card-hover: 0 10px 28px rgba(65, 45, 28, 0.12);
+  --shadow-header: 0 3px 14px rgba(45, 35, 25, 0.06);
+
+  --radius-card: 16px;
+  --radius-small: 10px;
+}
+
+body.dark-mode {
+  --bg-body: #1b1a18;
+  --bg-card: #262421;
+  --bg-input: #35322e;
+  --bg-input-form: #302d29;
+  --bg-badge: #4b3021;
+
+  --text-primary: #f5f1eb;
+  --text-secondary: #d0c8be;
+  --text-muted: #aaa198;
+  --text-label: #eee7df;
+
+  --border-color: #46413b;
+  --border-light: #403b35;
+
+  --accent-orange: #ed7840;
+  --accent-orange-hover: #d85f27;
+
+  --accent-green: #79c989;
+  --accent-green-hover: #56a96a;
+
+  --price-color: #8bd39a;
+  --badge-text: #ffb58c;
+
+  --theme-btn-color: #ed7840;
+  --theme-btn-hover-bg: #ed7840;
+
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.18);
+  --shadow-card-hover: 0 10px 28px rgba(0, 0, 0, 0.28);
+}
+
+/* لون زر الوضع النهاري عند تفعيل الوضع الليلي */
+body.dark-mode #themeToggle {
+  color: #4ade80;
+  border-color: #4ade80;
+}
+
+/* تأثير المرور على زر الوضع النهاري */
+body.dark-mode #themeToggle:hover {
+  background-color: #4ade80;
+  color: #1b1a18;
+}
+
+/* =========================================
+   2. الإعدادات العامة
+========================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-body);
+  font-family: Arial, Helvetica, sans-serif;
+  direction: rtl;
+  color: var(--text-primary);
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+/* =========================================
+   3. الشريط العلوي
+========================================= */
+
+.topbar {
+  background-color: var(--bg-card);
+  padding: 16px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow-header);
+
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.topbar h1 {
+  color: var(--accent-orange);
+  font-size: 25px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+body.dark-mode .topbar {
+  background-color: #22201d;
+}
+
+/* روابط التنقل */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 600;
+  position: relative;
+  padding: 7px 0;
+  transition: color 0.25s ease;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent-orange);
+  transition: width 0.25s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--accent-orange);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* زر الوضع الليلي والنهاري */
+
+#themeToggle {
+  background-color: transparent;
+  color: var(--theme-btn-color);
+  border: 1px solid var(--theme-btn-color);
+  padding: 10px 19px;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: bold;
+  white-space: nowrap;
+  transition: 0.3s ease;
+}
+
+#themeToggle:hover {
+  background-color: var(--theme-btn-hover-bg);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   4. قسم الترحيب الرئيسي
+========================================= */
+
+.hero {
+  position: relative;
+  height: 370px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  top: 0;
+  right: 0;
+  z-index: 0;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(25, 19, 14, 0.68),
+      rgba(25, 19, 14, 0.72));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+}
+
+.hero-content {
+  text-align: center;
+  padding: 25px;
+  max-width: 850px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero h2 {
+  color: #ffffff;
+  font-size: 36px;
+  font-weight: 800;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.hero p {
+  color: #eee7df;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+/* =========================================
+   5. تخطيط الصفحة العام
+========================================= */
+
+.page-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  gap: 25px;
+  align-items: start;
+  padding: 30px 5%;
+}
+
+.main-column {
+  min-width: 0;
+}
+
+.side-column {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+/* =========================================
+   6. التصنيفات وحقل البحث
+========================================= */
+
+.categories {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+
+  background-color: var(--bg-card);
+  padding: 17px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+  margin-bottom: 24px;
+
+  box-shadow: var(--shadow-card);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.category-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.category-btn {
+  background-color: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid transparent;
+  padding: 10px 18px;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.25s ease;
+}
+
+.category-btn:hover {
+  border-color: var(--accent-orange);
+  color: var(--accent-orange);
+}
+
+.category-btn.active {
+  background-color: var(--accent-orange);
+  color: #ffffff;
+  border-color: var(--accent-orange);
+  box-shadow: 0 3px 9px rgba(217, 91, 22, 0.2);
+}
+
+/* البحث */
+
+.search-box input {
+  padding: 11px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 25px;
+  outline: none;
+  font-size: 14px;
+  width: 230px;
+  background-color: var(--bg-input);
+  color: var(--text-primary);
+  transition: 0.25s ease;
+}
+
+.search-box input:focus {
+  border-color: var(--accent-orange);
+  box-shadow: 0 0 0 3px rgba(217, 91, 22, 0.1);
+}
+
+.search-box input::placeholder {
+  color: var(--text-muted);
+}
+
+/* =========================================
+   7. شبكة وبطاقات الوجبات
+========================================= */
+
+.meals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.meal-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.meal-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.meal-card img {
+  display: block;
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.meal-card:hover img {
+  transform: scale(1.035);
+}
+
+.meal-info {
+  padding: 17px;
+}
+
+.meal-info span {
+  display: inline-block;
+  background-color: var(--bg-badge);
+  color: var(--badge-text);
+  font-size: 12px;
+  font-weight: bold;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+.meal-info h3 {
+  font-size: 18px;
+  margin: 12px 0 8px;
+  color: var(--text-primary);
+}
+
+.meal-info p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  min-height: 50px;
+}
+
+/* السعر وزر الإضافة */
+
+.meal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 15px;
+  border-top: 1px solid var(--border-light);
+  padding-top: 13px;
+}
+
+.meal-footer strong {
+  color: var(--price-color);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.meal-footer button {
+  background-color: var(--accent-orange);
+  color: #ffffff;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: bold;
+  transition: 0.25s ease;
+}
+
+.meal-footer button:hover {
+  background-color: var(--accent-orange-hover);
+  transform: translateY(-2px);
+}
+
+/* رسالة عدم وجود وجبات */
+
+#noMealsMessage {
+  display: none;
+  text-align: center;
+  width: 100%;
+  padding: 35px 10px;
+  font-size: 17px;
+  font-weight: bold;
+  color: var(--badge-text);
+  grid-column: 1 / -1;
+}
+
+/* =========================================
+   8. سلة الطلبات
+========================================= */
+
+.cart {
+  background-color: var(--bg-card);
+  padding: 22px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.cart h2 {
+  font-size: 19px;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+#cart-count {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.cart-line {
+  height: 3px;
+  background: linear-gradient(to left,
+      var(--accent-orange),
+      #f5a36f);
+  border-radius: 5px;
+  margin-bottom: 15px;
+}
+
+.cart-items {
+  max-height: 300px;
+  overflow-y: auto;
+  min-height: 45px;
+}
+
+.empty-cart {
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
+  padding: 18px 0;
+}
+
+/* عناصر السلة */
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.cart-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cart-item-info strong {
+  display: block;
+  color: var(--text-primary);
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.cart-item-info p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+/* التحكم بالكمية */
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quantity-controls button {
+  width: 29px;
+  height: 29px;
+  border: none;
+  border-radius: 7px;
+  background-color: var(--accent-orange);
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: bold;
+  transition: 0.2s ease;
+}
+
+.quantity-controls button:hover {
+  background-color: var(--accent-orange-hover);
+}
+
+.quantity-controls span {
+  font-weight: bold;
+  min-width: 18px;
+  text-align: center;
+  color: var(--text-primary);
+}
+
+/* ملخص السلة */
+
+.cart-summary {
+  border-top: 1px dashed var(--border-color);
+  padding-top: 15px;
+  margin-top: 15px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 11px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.total-row {
+  color: var(--accent-orange);
+  font-size: 17px;
+  font-weight: bold;
+  padding-top: 8px;
+}
+
+/* زر تأكيد الطلب */
+
+.checkout-btn {
+  width: 100%;
+  background-color: var(--accent-green);
+  color: #ffffff;
+  border: none;
+  padding: 13px;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: bold;
+  margin-top: 14px;
+  transition: 0.25s ease;
+}
+
+.checkout-btn:hover {
+  background-color: var(--accent-green-hover);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   9. نموذج حجز الطاولة
+========================================= */
+
+.reservation {
+  background-color: var(--bg-card);
+  padding: 22px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.reservation h2 {
+  color: var(--text-primary);
+  font-size: 19px;
+  margin-bottom: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  color: var(--text-label);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--bg-input-form);
+  color: var(--text-primary);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--accent-orange);
+  box-shadow: none;
+  outline: none;
+}
+
+.form-group input::placeholder {
+  color: var(--text-muted);
+}
+
+body.dark-mode .form-group select option {
+  background-color: #302d29;
+  color: #ffffff;
+}
+
+/* زر الحجز */
+
+.reservation-btn {
+  width: 100%;
+  background-color: var(--accent-orange);
+  color: #ffffff;
+  border: none;
+  padding: 13px;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: bold;
+  transition: 0.25s ease;
+}
+
+.reservation-btn:hover {
+  background-color: var(--accent-orange-hover);
+  transform: translateY(-2px);
+}
+
+/* رسالة تأكيد الحجز */
+
+#reservationMessage {
+  color: var(--accent-green);
+  font-size: 13px;
+  margin-top: 12px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   10. التذييل
+========================================= */
+
+.footer {
+  background-color: var(--bg-card);
+  border-top: 1px solid var(--border-color);
+  padding: 24px 15px;
+  text-align: center;
+  margin-top: 30px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.footer p {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+/* =========================================
+   11. تأثيرات عامة
+========================================= */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 3px;
+}
+
+::selection {
+  background-color: var(--accent-orange);
+  color: #ffffff;
+}
+
+/* =========================================
+   12. التجاوب مع الشاشات المتوسطة
+========================================= */
+
+@media (max-width: 1100px) {
+  .page-layout {
+    grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+    padding: 25px 3%;
+    gap: 18px;
+  }
+
+  .meals-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nav-links {
+    gap: 17px;
+  }
+}
+
+/* =========================================
+   13. التجاوب مع الأجهزة اللوحية
+========================================= */
+
+@media (max-width: 900px) {
+  .page-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .side-column {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+    padding: 14px 20px;
+    gap: 12px;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: center;
+    order: 3;
+  }
+
+  .hero {
+    height: 320px;
+  }
+
+  .hero h2 {
+    font-size: 30px;
+  }
+}
+
+/* =========================================
+   14. التجاوب مع الهواتف
+========================================= */
+
+@media (max-width: 600px) {
+  .topbar {
+    justify-content: center;
+    padding: 14px;
+  }
+
+  .topbar h1 {
+    font-size: 22px;
+  }
+
+  .nav-links {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+  }
+
+  #themeToggle {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  .hero {
+    height: 280px;
+  }
+
+  .hero h2 {
+    font-size: 25px;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  .page-layout {
+    padding: 18px 14px;
+    gap: 20px;
+  }
+
+  .categories {
+    justify-content: center;
+    padding: 14px;
+  }
+
+  .category-buttons {
+    justify-content: center;
+  }
+
+  .category-btn {
+    padding: 9px 13px;
+    font-size: 13px;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .search-box input {
+    width: 100%;
+  }
+
+  .meals-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .meal-card img {
+    height: 230px;
+  }
+
+  .side-column {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cart,
+  .reservation {
+    padding: 18px;
+  }
+}

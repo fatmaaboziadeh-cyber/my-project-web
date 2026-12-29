@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>مطعم المذاق الأصيل</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- الشريط العلوي -->
+    <header class="topbar">
+
+        <h1>مطعم المذاق الأصيل</h1>
+
+        <nav class="nav-links" aria-label="التنقل الرئيسي">
+            <a href="index.html" class="active">الرئيسية</a>
+            <a href="about.html">من نحن</a>
+            <a href="contact.html">تواصل معنا</a>
+        </nav>
+
+        <button type="button" id="themeToggle" aria-label="تبديل الوضع الليلي"> الوضع الليلي</button>
+
+    </header>
+
+    <!-- القسم الترحيبي -->
+    <section class="hero">
+
+        <img src="image/restaurant.jpg.jpg" alt="صورة مطعم المذاق الأصيل">
+
+        <div class="hero-overlay">
+            <div class="hero-content">
+
+                <h2>أشهى المأكولات الشرقية والغربية</h2>
+
+                <p> اختر وجبتك المفضلة من قائمتنا المتنوع أو احجز طاولتك الآن بكل سهولة</p>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="page-layout">
+
+        <!-- قسم الوجبات -->
+        <div class="main-column">
+
+            <!-- التصنيفات والبحث -->
+            <section class="categories">
+
+                <div class="category-buttons">
+
+                    <button type="button" class="category-btn active" data-category="الكل"> الكل</button>
+
+                    <button type="button" class="category-btn" data-category="مشويات"> مشويات</button>
+
+                    <button type="button" class="category-btn" data-category="برجر"> برجر</button>
+
+                    <button type="button" class="category-btn" data-category="مشروبات"> مشروبات</button>
+
+                    <button type="button" class="category-btn" data-category="حلويات">حلويات</button>
+
+                </div>
+
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="ابحث عن وجبة..." aria-label="البحث عن وجبة">
+                </div>
+
+            </section>
+
+            <!-- بطاقات الوجبات -->
+            <section class="meals">
+
+                <div class="meals-grid">
+
+                    <!-- الوجبة الأولى -->
+                    <div class="meal-card">
+
+                        <img src="image/مشويات مشكلة.jpg.jpg" alt="مشويات مشكلة ملكية">
+
+                        <div class="meal-info">
+
+                            <span>مشويات</span>
+
+                            <h3>مشويات مشكلة ملكية</h3>
+
+                            <p> تشكيلة كباب وشيش طاووق وأوصال مشوية على الفحم مع مقبلات.</p>
+
+                            <div class="meal-footer">
+                                <strong>18.50$</strong>
+                                <button type="button">أضف للسلة</button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- الوجبة الثانية -->
+                    <div class="meal-card">
+
+                        <img src="image/دبل تشيز برجر كلاسيك.jpg" alt="دبل تشيز برجر كلاسيك">
+
+                        <div class="meal-info">
+
+                            <span>برجر</span>
+
+                            <h3>دبل تشيز برجر كلاسيك</h3>
+
+                            <p>شريحتان من اللحم البقري المشوي مع جبنة الشيدر والصوص الخاص.</p>
+
+                            <div class="meal-footer">
+                                <strong>11.00$</strong>
+                                <button type="button">أضف للسلة</button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- الوجبة الثالثة -->
+                    <div class="meal-card">
+
+                        <img src="image/شاورما عربي إكسترا.jpg" alt="شاورما عربي إكسترا">
+
+                        <div class="meal-info">
+
+                            <span>مشويات</span>
+
+                            <h3>شاورما عربي إكسترا</h3>
+
+                            <p>شرائح دجاج متبلة مع ثومية ومخلل وبطاطس مقرمشة.</p>
+
+                            <div class="meal-footer">
+                                <strong>8.50$</strong>
+                                <button type="button">أضف للسلة</button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- الوجبة الرابعة -->
+                    <div class="meal-card">
+
+                        <img src="image/برجر دجاج كرسبي.jpg" alt="برجر دجاج كريسبي">
+
+                        <div class="meal-info">
+
+                            <span>برجر</span>
+
+                            <h3>برجر دجاج كريسبي</h3>
+
+                            <p> صدر دجاج مقرمش مع خس طازج ومايونيز بالثوم.</p>
+
+                            <div class="meal-footer">
+                                <strong>9.50$</strong>
+                                <button type="button">أضف للسلة</button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- الوجبة الخامسة -->
+                    <div class="meal-card">
+
+                        <img src="image/عصير برتقال طازج.jpg" alt="عصير برتقال طازج">
+
+                        <div class="meal-info">
+
+                            <span>مشروبات</span>
+
+                            <h3>عصير برتقال طازج</h3>
+
+                            <p>عصير طبيعي 100% بدون أي إضافات صناعية.</p>
+
+                            <div class="meal-footer">
+                                <strong>3.50$</strong>
+                                <button type="button">أضف للسلة</button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- الوجبة السادسة -->
+                    <div class="meal-card">
+
+                        <img src="image/كنافة نابلسية ساخنة.jpg" alt="كنافة نابلسية ساخنة">
+
+                        <div class="meal-info">
+
+                            <span>حلويات</span>
+
+                            <h3>كنافة نابلسية ساخنة</h3>
+
+                            <p>كنافة بالجبنة العكاوي مع القطر والفستق الحلبي.</p>
+
+                            <div class="meal-footer">
+                                <strong>6.00$</strong>
+                                <button type="button">أضف للسلة</button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- العمود الجانبي -->
+        <aside class="side-column">
+
+            <!-- سلة الطلبات -->
+            <section class="cart">
+
+                <h2>سلة الطلبات<span id="cart-count">(0)</span></h2>
+
+                <div class="cart-line"></div>
+
+                <div class="cart-items" id="cart-items">
+                    <p class="empty-cart">السلة فارغة حالياً</p>
+                </div>
+
+                <div class="cart-summary">
+
+                    <div class="summary-row">
+                        <span>المجموع الفرعي:</span>
+                        <strong id="subtotal">0.00$</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>الضريبة (10%):</span>
+                        <strong id="tax">0.00$</strong>
+                    </div>
+
+                    <div class="summary-row total-row">
+                        <span>الإجمالي النهائي:</span>
+                        <strong id="total">0.00$</strong>
+                    </div>
+
+                </div>
+
+                <button type="button" class="checkout-btn" id="checkoutBtn">تأكيد الطلب الآن</button>
+
+            </section>
+
+            <!-- حجز الطاولة -->
+            <section class="reservation">
+
+                <h2>حجز طاولة</h2>
+
+                <form id="reservationForm">
+
+                    <div class="form-group">
+
+                        <label for="fullname">الاسم كامل</label>
+
+                        <input type="text" id="fullname" placeholder="أدخل اسمك" required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="guests">عدد الأشخاص</label>
+
+                        <select id="guests">
+
+                            <option value="2">شخصان (2)</option>
+                            <option value="4">عائلة صغيرة (4)</option>
+                            <option value="6">مجموعة (6)</option>
+                            <option value="8">طاولة كبيرة (+8)</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="bookingDate">تاريخ ووقت الحجز</label>
+
+                        <input type="datetime-local" id="bookingDate" required>
+
+                    </div>
+
+                    <button type="submit" class="reservation-btn"> تأكيد الحجز</button>
+
+                    <p id="reservationMessage"></p>
+
+                </form>
+
+            </section>
+
+        </aside>
+
+    </main>
+
+    <!-- التذييل -->
+    <footer class="footer">
+
+        <p>جميع الحقوق محفوظة &copy; 2026 -مطعم المذاق الأصيل | مشروع تطبيقي HTML, CSS, JS</p>
+
+        <p class="student-info">فاطمة الزهراء أبو زيادة |الرقم الجامعي: 2320222320</p>
+
+    </footer>
+
+</body>
+
+</html>
